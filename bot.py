@@ -1,4 +1,4 @@
-import asyncio, logging
+import asyncio, logging, os
 from datetime import datetime
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command
@@ -8,9 +8,9 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.types import Message, CallbackQuery
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
-BOT_TOKEN    = "9167350871:AAHPxAD01GWm-sU9RDtLeMB3YzOsZNpJCCs"
-OWNER_ID     = 7374073428          # ваш ID
-CODE_WORD    = "возношение"       # кодовое слово
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+OWNER_ID = int(os.environ["OWNER_ID"])
+CODE_WORD = os.environ.get("CODE_WORD", "возношение")
 
 logging.basicConfig(level=logging.INFO)
 bot = Bot(BOT_TOKEN)
